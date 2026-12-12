@@ -68,15 +68,19 @@ async function getRtdb(): Promise<{ db: DatabaseInstance; mod: FirebaseDbModule 
         import('firebase/app'),
         import('firebase/database'),
       ]);
+      const appName = 'rtdb-telemetry';
+      const existingRtdbApp = getApps().find((a) => a.name === appName);
       const app =
-        getApps().length > 0
-          ? getApps()[0]
-          : initializeApp({
-              apiKey: envConfig.apiKey,
-              databaseURL: envConfig.databaseURL,
-              projectId: envConfig.projectId,
-            });
-      const rtdb = dbMod.getDatabase(app);
+        existingRtdbApp ??
+        initializeApp(
+          {
+            apiKey: envConfig.apiKey,
+            databaseURL: envConfig.databaseURL,
+            projectId: envConfig.projectId,
+          },
+          appName
+        );
+      const rtdb = dbMod.getDatabase(app, envConfig.databaseURL);
       return { db: rtdb, mod: dbMod };
     })();
   }
