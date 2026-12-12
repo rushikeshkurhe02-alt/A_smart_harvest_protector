@@ -1,0 +1,174 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated operator profile with role isolation.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["operator"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "OnionPotatoUnit": {
+      "title": "OnionPotatoUnit",
+      "description": "Onion & Potato gas-based storage monitoring unit (no acoustic fields).",
+      "type": "object",
+      "properties": {
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "t": { "type": "number" },
+        "temp": { "type": "number" },
+        "hum": { "type": "number" },
+        "dist": { "type": "number" },
+        "fill": { "type": "number" },
+        "gasRaw": { "type": "number" },
+        "gasIdx": { "type": "number" },
+        "gasHi": { "type": "number", "enum": [0, 1] },
+        "lvl": { "type": "number", "enum": [0, 1, 2] },
+        "fan": { "type": "number", "enum": [0, 1] },
+        "warm": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["unitId", "ownerId", "name", "t", "temp", "hum", "dist", "fill", "gasRaw", "gasIdx", "gasHi", "lvl", "fan", "warm", "createdAt", "updatedAt"]
+    },
+    "OnionPotatoReading": {
+      "title": "OnionPotatoReading",
+      "description": "Historical 5-minute reading for Onion & Potato unit (no acoustic fields).",
+      "type": "object",
+      "properties": {
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "t": { "type": "number" },
+        "temp": { "type": "number" },
+        "hum": { "type": "number" },
+        "dist": { "type": "number" },
+        "fill": { "type": "number" },
+        "gasRaw": { "type": "number" },
+        "gasIdx": { "type": "number" },
+        "lvl": { "type": "number", "enum": [0, 1, 2] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["unitId", "ownerId", "t", "temp", "hum", "dist", "fill", "gasRaw", "gasIdx", "lvl", "createdAt"]
+    },
+    "OnionPotatoAlert": {
+      "title": "OnionPotatoAlert",
+      "description": "Alert log entry for Onion & Potato unit (gas only).",
+      "type": "object",
+      "properties": {
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "t": { "type": "number" },
+        "lvl": { "type": "number", "enum": [1, 2] },
+        "gasIdx": { "type": "number" },
+        "temp": { "type": "number" },
+        "hum": { "type": "number" },
+        "why": { "type": "string", "enum": ["gas"], "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["unitId", "ownerId", "t", "lvl", "gasIdx", "temp", "hum", "why", "createdAt"]
+    },
+    "GrainUnit": {
+      "title": "GrainUnit",
+      "description": "Grain storage acoustic + gas cross-validation monitoring unit.",
+      "type": "object",
+      "properties": {
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "t": { "type": "number" },
+        "temp": { "type": "number" },
+        "hum": { "type": "number" },
+        "dist": { "type": "number" },
+        "fill": { "type": "number" },
+        "gasRaw": { "type": "number" },
+        "gasIdx": { "type": "number" },
+        "snd": { "type": "number" },
+        "sndBase": { "type": "number" },
+        "sndHits": { "type": "number" },
+        "gasHi": { "type": "number", "enum": [0, 1] },
+        "sndHi": { "type": "number", "enum": [0, 1] },
+        "lvl": { "type": "number", "enum": [0, 1, 2] },
+        "fan": { "type": "number", "enum": [0, 1] },
+        "warm": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["unitId", "ownerId", "name", "t", "temp", "hum", "dist", "fill", "gasRaw", "gasIdx", "snd", "sndBase", "sndHits", "gasHi", "sndHi", "lvl", "fan", "warm", "createdAt", "updatedAt"]
+    },
+    "GrainReading": {
+      "title": "GrainReading",
+      "description": "Historical 5-minute reading for Grain unit including acoustic baseline.",
+      "type": "object",
+      "properties": {
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "t": { "type": "number" },
+        "temp": { "type": "number" },
+        "hum": { "type": "number" },
+        "dist": { "type": "number" },
+        "fill": { "type": "number" },
+        "gasRaw": { "type": "number" },
+        "gasIdx": { "type": "number" },
+        "snd": { "type": "number" },
+        "sndBase": { "type": "number" },
+        "lvl": { "type": "number", "enum": [0, 1, 2] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["unitId", "ownerId", "t", "temp", "hum", "dist", "fill", "gasRaw", "gasIdx", "snd", "sndBase", "lvl", "createdAt"]
+    },
+    "GrainAlert": {
+      "title": "GrainAlert",
+      "description": "Alert log entry for Grain unit (gas, sound, or gas+sound).",
+      "type": "object",
+      "properties": {
+        "unitId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "t": { "type": "number" },
+        "lvl": { "type": "number", "enum": [1, 2] },
+        "gasIdx": { "type": "number" },
+        "snd": { "type": "number" },
+        "temp": { "type": "number" },
+        "hum": { "type": "number" },
+        "why": { "type": "string", "enum": ["gas", "sound", "gas+sound"], "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["unitId", "ownerId", "t", "lvl", "gasIdx", "snd", "temp", "hum", "why", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private operator profile document isolated to owner and admin."
+    },
+    "/onion_potato_units/{unitId}": {
+      "schema": { "$ref": "#/entities/OnionPotatoUnit" },
+      "description": "Onion & Potato monitoring unit latest state document."
+    },
+    "/onion_potato_units/{unitId}/readings/{readingId}": {
+      "schema": { "$ref": "#/entities/OnionPotatoReading" },
+      "description": "Onion & Potato 5-minute historical reading documents."
+    },
+    "/onion_potato_units/{unitId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/OnionPotatoAlert" },
+      "description": "Onion & Potato alert log documents."
+    },
+    "/grain_units/{unitId}": {
+      "schema": { "$ref": "#/entities/GrainUnit" },
+      "description": "Grain monitoring unit latest state document."
+    },
+    "/grain_units/{unitId}/readings/{readingId}": {
+      "schema": { "$ref": "#/entities/GrainReading" },
+      "description": "Grain 5-minute historical reading documents."
+    },
+    "/grain_units/{unitId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/GrainAlert" },
+      "description": "Grain alert log documents."
+    }
+  }
+}

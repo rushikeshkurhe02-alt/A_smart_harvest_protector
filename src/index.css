@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f5f7f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf1f5;
+  --bg-header: #14202b;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-hairline: #dce3eb;
+  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 18px rgba(15, 23, 42, 0.04);
+
+  --brand-teal: #0e8a96;
+  --accent-onion: #b5483a;
+  --accent-onion-soft: rgba(181, 72, 58, 0.1);
+  --accent-grain: #d9a21b;
+  --accent-grain-soft: rgba(217, 162, 27, 0.14);
+  --section-accent: #0e8a96;
+  --section-accent-soft: rgba(14, 138, 150, 0.1);
+
+  --status-safe: #1f9d55;
+  --status-safe-bg: rgba(31, 157, 85, 0.1);
+  --status-warn: #e8a200;
+  --status-warn-bg: rgba(232, 162, 0, 0.14);
+  --status-danger: #d62828;
+  --status-danger-bg: rgba(214, 40, 40, 0.12);
+  --status-cal: #3b6e8c;
+  --status-cal-bg: rgba(59, 110, 140, 0.12);
+  --status-offline: #64748b;
+  --status-offline-bg: rgba(100, 116, 139, 0.12);
+
+  --radius-card: 16px;
+  --radius-inner: 10px;
+
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html.dark {
+  --bg-canvas: #0b1117;
+  --bg-surface: #131c26;
+  --bg-subtle: #1a2633;
+  --bg-header: #0d151d;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-hairline: #233142;
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.2);
+
+  --accent-onion-soft: rgba(181, 72, 58, 0.2);
+  --accent-grain-soft: rgba(217, 162, 27, 0.2);
+  --status-safe-bg: rgba(31, 157, 85, 0.2);
+  --status-warn-bg: rgba(232, 162, 0, 0.2);
+  --status-danger-bg: rgba(214, 40, 40, 0.22);
+  --status-cal-bg: rgba(59, 110, 140, 0.22);
+  --status-offline-bg: rgba(100, 116, 139, 0.2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sgg-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: background-color 220ms ease, border-color 220ms ease, opacity 220ms ease;
+}
+
+.sgg-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+
+.sgg-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.sgg-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sgg-icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-teal);
+  outline-offset: 2px;
+}
+
+/* Confirmed Alert Hero pulse */
+@keyframes alertPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(214, 40, 40, 0.32), var(--shadow-card);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(214, 40, 40, 0.04), var(--shadow-card);
+  }
+}
+
+.hero-pulse-danger {
+  animation: alertPulse 2s ease-in-out infinite;
+}
+
+/* Ventilation fan rotation when active */
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fan-spin {
+  animation: spinSlow 1.4s linear infinite;
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+
+.sgg-skeleton {
+  background-color: var(--bg-subtle);
+  border-radius: 8px;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-pulse-danger,
+  .fan-spin,
+  .sgg-skeleton {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

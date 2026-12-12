@@ -1,0 +1,8 @@
+{
+  "name": "Smart Grain Guardian",
+  "description": "Mobile-first agritech monitoring dashboard for Onion & Potato (gas-based) and Grain (acoustic + gas fusion) ESP32 storage units.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
