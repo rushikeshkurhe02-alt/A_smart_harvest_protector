@@ -119,7 +119,7 @@ export function subscribeSection<S extends SectionId>(
   callbacks: SectionSubscriptionCallbacks<S>,
   firestoreUid: string | null = null
 ): () => void {
-  if (firestoreUid) {
+  if (!isRtdbConfigured && firestoreUid) {
     return subscribeFirestoreSection(section, firestoreUid, callbacks);
   }
 
@@ -306,7 +306,7 @@ export function subscribeLandingLatest<S extends SectionId>(
   onError: (err: Error) => void,
   firestoreUid: string | null = null
 ): () => void {
-  if (firestoreUid) {
+  if (!isRtdbConfigured && firestoreUid) {
     const colName = getFirestoreCollectionName(section);
     const unitPath = `${colName}/${firestoreUid}`;
     return onSnapshot(
@@ -361,7 +361,7 @@ export async function fetchReadingsRange<S extends SectionId>(
   endMs: number,
   firestoreUid: string | null = null
 ): Promise<SectionReading<S>[]> {
-  if (firestoreUid) {
+  if (!isRtdbConfigured && firestoreUid) {
     const colName = getFirestoreCollectionName(section);
     const path = `${colName}/${firestoreUid}/readings`;
     try {
@@ -400,7 +400,7 @@ export async function sendTestReading<S extends SectionId>(
   const cfg = SECTION_CONFIG[section];
   const now = Date.now();
 
-  if (uid) {
+  if (!isRtdbConfigured && uid) {
     const colName = getFirestoreCollectionName(section);
     const unitPath = `${colName}/${uid}`;
     const unitRef = doc(db, colName, uid);
@@ -567,13 +567,40 @@ export async function sendTestReading<S extends SectionId>(
     }
   }
 
-  // Fallback to RTDB if configured
+  // Write to RTDB when configured
   const { db: rtdb, mod } = await getRtdb();
-  const payload = {
+  const base: Record<string, number> = {
     ...cfg.sampleLatestPayload,
-    ...overrides,
+    ...(overrides ?? {}),
     t: now,
-    _test: true,
   };
-  await mod.set(mod.ref(rtdb, `${cfg.firebasePath}/latest`), payload);
+  await mod.set(mod.ref(rtdb, `${cfg.firebasePath}/latest`), {
+    ...base,
+    _test: true,
+  });
+  const readingPayload: Record<string, number> =
+    section === 'onion_potato'
+      ? {
+          t: now,
+          temp: base.temp,
+          hum: base.hum,
+          dist: base.dist,
+          fill: base.fill,
+          gasRaw: base.gasRaw,
+          gasIdx: base.gasIdx,
+          lvl: base.lvl,
+        }
+      : {
+          t: now,
+          temp: base.temp,
+          hum: base.hum,
+          dist: base.dist,
+          fill: base.fill,
+          gasRaw: base.gasRaw,
+          gasIdx: base.gasIdx,
+          snd: base.snd,
+          sndBase: base.sndBase,
+          lvl: base.lvl,
+        };
+  await mod.push(mod.ref(rtdb, `${cfg.firebasePath}/readings`), readingPayload);
 }

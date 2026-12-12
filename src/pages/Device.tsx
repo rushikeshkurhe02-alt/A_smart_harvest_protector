@@ -4,6 +4,7 @@ import {
   getActiveUnitId,
   getDatabaseUrlDisplay,
   getFirestoreCollectionName,
+  isRtdbConfigured,
   sendTestReading,
 } from '../fb';
 import { provisionedDatabaseId, provisionedProjectId } from '../firebase';
@@ -115,7 +116,12 @@ export function DevicePage({ sectionData, t }: DevicePageProps) {
               Sign in with Google in the top bar to connect Cloud Firestore, or set VITE_FIREBASE_* keys for RTDB.
             </p>
           )}
-          {isCloudMode && getActiveUnitId() && (
+          {isRtdbConfigured && (
+            <p className="text-xs font-mono-num text-[var(--brand-teal)] pt-1">
+              RTDB: {dbBase}/{cfg.firebasePath}
+            </p>
+          )}
+          {!isRtdbConfigured && isCloudMode && getActiveUnitId() && (
             <p className="text-xs font-mono-num text-[var(--brand-teal)] pt-1">
               Firestore: {provisionedProjectId} ({provisionedDatabaseId}) · /{getFirestoreCollectionName(section)}/{getActiveUnitId()}
             </p>
